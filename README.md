@@ -74,6 +74,13 @@ To use it from your own code:
 - **Output:** `logits`, float32, shape `(N, 62)`. The class order is stored in the model's
   `classes` metadata: `0-9`, then `A-Z`, then `a-z`.
 
+The release also includes `char_cnn.pt`, the PyTorch checkpoint. Use it to keep training from
+where this model stopped, for example on samples of your own handwriting:
+
+```bash
+.venv/bin/python train.py --data emnist --init char_cnn.pt --epochs 2 --lr 5e-4 --out checkpoints/mine.pt
+```
+
 ## Train it yourself
 
 ```bash
